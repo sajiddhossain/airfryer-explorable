@@ -37,7 +37,30 @@ For the same reason wind makes you feel colder than the actual temperature. In a
       <h2>How does it actually work?</h2>
       <p>An air fryer is made up of just a few basic components:</p>
       <figure>
-        <img class="drawing" src="img/friggitrice.png" alt="">
+        <!-- Il disegno con sopra 3 pulsanti trasparenti -->
+        <div class="fryer">
+          <img class="drawing" src="img/friggitrice.png" alt="">
+          <button class="spot" style="left:40%; top:24%; width:21%; height:10%" onclick="show('info-fan')"></button>
+          <button class="spot" style="left:36%; top:36%; width:31%; height:13%" onclick="show('info-resistance')"></button>
+          <button class="spot" style="left:35%; top:51%; width:37%; height:34%" onclick="show('info-basket')"></button>
+        </div>
+
+        <!-- Le 3 descrizioni: all'inizio sono nascoste -->
+        <div class="info" id="info-fan" hidden>
+          <h3>The Fan</h3>
+          <p>It blows the heated air around the chamber, key to the whole process</p>
+        </div>
+        <div class="info" id="info-resistance" hidden>
+          <h3>The resistance</h3>
+          <p>Heats air through the Joule effect ( C= R ⋅ i² ⋅ Δ t    [ J = Ω ⋅ A ⋅ s] ) : electrons who are sped up by an electric field ( caused by the current)  bump into still atoms (the bigger the resistance, the more the bumps)  making them shake.
+This translates macroscopically into an increase of the system’s heat.</p>
+        </div>
+        <div class="info" id="info-basket" hidden>
+          <h3>The basket with holes</h3>
+          <p>The basket holds your food, while the holes allow air to circulate from below as well, cooking the food evenly.</p>
+        </div>
+
+        <figcaption>[cosa deve provare a fare il lettore]</figcaption>
       </figure>
       <ul>
         <li><strong>An electric resistance:</strong> current flows through it, it overheats, and it heats the surrounding air.</li>

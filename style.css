@@ -112,3 +112,26 @@ li {
   height: 320px;
   margin: 0 auto;
 }
+
+/* Parte 3: la friggitrice cliccabile */
+.fryer {
+  position: relative; /* i pulsanti si posizionano rispetto al disegno */
+}
+
+.spot {
+  position: absolute;
+  background: none;
+  border: 3px dashed var(--accent);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.spot:hover {
+  background: rgba(232, 89, 12, 0.15);
+}
+
+.info {
+  background: white;
+  border-radius: 12px;
+  padding: 4px 20px;
+}
