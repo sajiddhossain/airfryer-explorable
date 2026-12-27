@@ -1,0 +1,23 @@
+<svg width="228" height="303" viewBox="0 0 228 303" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="114" cy="120.5" rx="114" ry="120.5" fill="url(#paint0_linear_16_221)"/>
+<path d="M171 175C171 187.15 157.279 197 112.808 197C68.3379 197 58 187.15 58 175C58 162.85 68.3379 153 112.808 153C157.279 153 171 162.85 171 175Z" fill="white"/>
+<ellipse cx="71" cy="85.5" rx="25" ry="24.5" fill="#FFFEFE"/>
+<circle cx="153.5" cy="86.5" r="24.5" fill="#FFF8F8"/>
+<path d="M80.5 154.5V194" stroke="black"/>
+<path d="M106.5 153L106.5 196.99" stroke="black"/>
+<path d="M137.5 155V197" stroke="black"/>
+<line x1="58" y1="172.5" x2="171" y2="172.5" stroke="black"/>
+<ellipse cx="72" cy="85.5" rx="14" ry="11.5" fill="black"/>
+<ellipse cx="151.795" cy="87.4824" rx="14" ry="11.5" transform="rotate(4.14725 151.795 87.4824)" fill="black"/>
+<path d="M3 143L34 205L21.5 276.5L3 143Z" fill="#C9E5EE"/>
+<path d="M45.5 219L73 234L67.5 297L45.5 219Z" fill="#C9E5EE"/>
+<path d="M93.5 239H118L101 297L93.5 239Z" fill="#C9E5EE"/>
+<path d="M146 198.5L174.5 180.5L146 272.5V198.5Z" fill="#C9E5EE"/>
+<path d="M218.5 173L186 302.5L172 227.5L218.5 173Z" fill="#C9E5EE"/>
+<defs>
+<linearGradient id="paint0_linear_16_221" x1="114" y1="0" x2="114" y2="241" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8BE4FF"/>
+<stop offset="1" stop-color="#557D89"/>
+</linearGradient>
+</defs>
+</svg>
