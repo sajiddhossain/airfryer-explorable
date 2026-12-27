@@ -154,3 +154,24 @@ li {
   height: 240px;
   width: auto;
 }
+
+/* La ventola a parte: l'asta ferma e le pale che girano */
+.fan-layer,
+.fan {
+  position: absolute;
+  left: 40.28%;
+  top: 21.29%;
+  width: 19.92%;
+  pointer-events: none;
+}
+
+.fan {
+  transform-origin: 46.6% 60.6%; /* il centro delle pale: attorno a lui girano */
+  animation: flip 1s linear infinite; /* un giro su se stessa al secondo */
+}
+
+@keyframes flip {
+  to {
+    transform: rotateY(360deg); /* si piega su se stessa */
+  }
+}
