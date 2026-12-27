@@ -1,4 +1,4 @@
-/* Colori: cambiali qui e cambiano in tutta la pagina */
+/* Colori */
 :root {
   --paper: #fffaf3;
   --ink: #2b2118;
@@ -98,4 +98,17 @@ ul, ol {
 
 li {
   margin-bottom: 10px;
+}
+
+/* Disegni fatti a mano */
+.drawing {
+  width: 100%;
+  mix-blend-mode: multiply; /* il bianco del disegno sparisce sullo sfondo */
+}
+
+/* la patatina */
+.fry {
+  display: block;
+  height: 320px;
+  margin: 0 auto;
 }
