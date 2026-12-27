@@ -135,3 +135,9 @@ li {
   border-radius: 12px;
   padding: 4px 20px;
 }
+
+/* La faccina accanto allo slider */
+.face {
+  width: 48px;
+  height: 48px;
+}
