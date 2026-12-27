@@ -141,3 +141,16 @@ li {
   width: 48px;
   height: 48px;
 }
+
+/* Il termometro accanto allo slider */
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.thermo {
+  height: 240px;
+  width: auto;
+}

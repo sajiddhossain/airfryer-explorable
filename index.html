@@ -40,10 +40,10 @@ For the same reason wind makes you feel colder than the actual temperature. In a
       <figure>
         <!-- Il disegno con sopra 3 pulsanti trasparenti -->
         <div class="fryer">
-          <img class="drawing" src="img/friggitrice.png" alt="">
-          <button class="spot" style="left:40%; top:24%; width:21%; height:10%" onclick="show('info-fan')"></button>
-          <button class="spot" style="left:36%; top:36%; width:31%; height:13%" onclick="show('info-resistance')"></button>
-          <button class="spot" style="left:35%; top:51%; width:37%; height:34%" onclick="show('info-basket')"></button>
+          <img class="drawing" src="img/friggitrice.png" alt="Drawing of an air fryer cut open to show the inside">
+          <button class="spot" aria-label="The fan" style="left:40%; top:24%; width:21%; height:10%" onclick="show('info-fan')"></button>
+          <button class="spot" aria-label="The resistance" style="left:36%; top:36%; width:31%; height:13%" onclick="show('info-resistance')"></button>
+          <button class="spot" aria-label="The basket" style="left:35%; top:51%; width:37%; height:34%" onclick="show('info-basket')"></button>
         </div>
 
         <!-- Le 3 descrizioni: all'inizio sono nascoste -->
@@ -78,11 +78,18 @@ This translates macroscopically into an increase of the system’s heat.</p>
       <p>Let's follow a single fry through the process.</p>
 
       <figure>
-        <img id="fry" class="fry" src="img/patatina-1.svg" alt="">
-                <div class="control">
-          <label for="fry-slider">Temperature</label>
+        <div class="scene">
+          <img id="fry" class="fry" src="img/patatina-1.svg" alt="A fry that changes as you move the slider">
+          <svg class="thermo" width="33" height="112" viewBox="0 0 33 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thermometer">
+            <circle cx="16.5" cy="95.5" r="16.5" fill="#E6A1A1"/>
+            <line x1="16" y1="7" x2="16" y2="87" stroke-width="14" stroke-linecap="round" stroke="#E6A1A1"/>
+            <line id="mercury" x1="16.25" y1="89" x2="16.25" y2="95.75" stroke-width="2.5" stroke-linecap="round" stroke="#840000"/>
+          </svg>
+        </div>
+        <div class="control">
+          <label for="fry-slider" id="fry-name">frozen</label>
           <input type="range" id="fry-slider" min="1" max="5" value="1">
-          <img id="face" class="face" src="img/Group 1.svg" alt="">
+          <img id="face" class="face" src="img/Group 1.svg" alt="Face showing how cooked the fry is">
         </div>
         <figcaption>Try adjusting the temperature</figcaption>
       </figure>
@@ -100,19 +107,13 @@ This translates macroscopically into an increase of the system’s heat.</p>
         <li><strong>Don't overfill the basket.</strong> Too much food blocks the airflow and traps vapor, leaving the fries soft. You can actually notice this when cooking fries. If the basket is too full, some pieces remain pale and soft while others become golden and crispy. The problem is not necessarily the temperature, but the lack of space for hot air to circulate.</li>
         <li><strong>Soak and dry the potatoes.</strong> Soaking removes excess surface starch, which makes fries stick together. Drying them well means less water to evaporate.</li>
         <li><strong>Shake halfway through.</strong> This exposes the hidden sides to the moving air.</li>
-        <li><strong>Add a bit of oil to the basket</strong> to help the air spreadingg faster. This will make your food less healthy but more tasty and faster to cook.</li>
+        <li><strong>Add a bit of oil to the basket</strong> to help the air spreading faster. This will make your food less healthy but more tasty and faster to cook.</li>
       </ul>
     </section>
 
     <!-- ========== FINE ========== -->
     <section id="ending">
       <p>Now you know the process behind your perfectly crisp fries and you’ll never risk ruining your lazy meal again.</p>
-    </section>
-
-    <section id="part-1">
-      <h2>The comparison </h2>
-      <p>In traditional frying, hot oil (around 180°C) touches the whole surface of the food and heats it quickly. Still air heats far more slowly. Try putting your hand in a hot oven for one second and it won't burn, but we can’t guarantee for a pan of hot oil
-Even though the temperature is the same, the heat transfer is not. Oil can store and deliver far more heat to the food in the same amount of time. Air is actually a good insulator, which is why we use it in double-glazed windows and puffer jackets</p>
     </section>
 
   </main>
