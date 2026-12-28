@@ -383,3 +383,25 @@ li {
 @keyframes scorre {
   to { stroke-dashoffset: -110; }
 }
+
+
+/* quiz - una domanda alla volta */
+.domanda { display: none; }
+.domanda.attiva { display: block; }
+.domanda p { font-size: 1.2em; }
+.risposta {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 1em;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+.risposta.giusta { background: #bfe6bf; }
+.risposta.sbagliata { background: #f4c2c2; }
+.esito[hidden] { display: none; }
+#quiz-avanti[hidden] { display: none; }

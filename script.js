@@ -100,3 +100,33 @@ const ariaBox = document.querySelector(".aria-box");
 soffia.addEventListener("click", function () {
   ariaBox.classList.toggle("soffia");
 });
+
+// quiz - una domanda alla volta
+const domande = document.querySelectorAll(".domanda");
+const quizAvanti = document.getElementById("quiz-avanti");
+let domandaAttuale = 0;
+
+domande.forEach(function (box) {
+  const esito = box.querySelector(".esito");
+  box.querySelectorAll(".risposta").forEach(function (bottone) {
+    bottone.addEventListener("click", function () {
+      const giusta = bottone.dataset.giusta === "true";
+      bottone.classList.toggle("giusta", giusta);
+      bottone.classList.toggle("sbagliata", !giusta);
+      esito.textContent = bottone.dataset.esito;
+      esito.hidden = false;
+      quizAvanti.hidden = false;
+    });
+  });
+});
+
+quizAvanti.addEventListener("click", function () {
+  domande[domandaAttuale].classList.remove("attiva");
+  domandaAttuale++;
+  if (domandaAttuale < domande.length) {
+    domande[domandaAttuale].classList.add("attiva");
+    quizAvanti.hidden = true;
+  } else {
+    quizAvanti.hidden = true;   // il pulsante sparisce
+  }
+});
