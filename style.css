@@ -440,3 +440,17 @@ li {
 #indovina-esito[hidden], #indovina-vero[hidden] {
   display: none;
 }
+
+/* stop al momento giusto */
+#stop { text-align: center; }
+.stop-scheda {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 420px;
+  margin: 16px auto;
+}
+#stop-patatina { height: 200px; margin: 8px auto; }
+#stop-nome { font-size: 1.4em; font-weight: bold; text-transform: capitalize; }
+#stop-esito { font-weight: bold; font-size: 1.2em; }
+#stop-esito[hidden] { display: none; }

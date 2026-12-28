@@ -199,3 +199,68 @@ indovinaDone.addEventListener("click", function () {
 });
 
 nuovaCottura();
+
+// stop al momento giusto 
+const nomi = ["frozen", "pale", "crispy", "overdone", "charred"];
+const $ = (id) => document.getElementById(id);
+const pulsante = $("stop-pulsante");
+let giro = 0, totale = 0, record = 0, stadio = 1, obiettivo = 1;
+let inizio = 0, cambio = -1, timer = null, inCorso = false, finito = false;
+
+function mostra(s) {
+  stadio = s;
+  $("stop-patatina").src = "img/patatina-" + s + ".svg";
+  $("stop-nome").textContent = nomi[s - 1];
+}
+
+function nuovoGiro() {
+  giro++;
+  obiettivo = 1 + Math.floor(Math.random() * 5);
+  $("stop-obiettivo").textContent = nomi[obiettivo - 1];
+  mostra(1 + Math.floor(Math.random() * 5));
+  $("stop-giro").textContent = giro;
+  $("stop-punti").textContent = totale;
+  $("stop-esito").hidden = true;
+  pulsante.textContent = "Start";
+}
+
+function ferma() {
+  clearInterval(timer);
+  inCorso = false;
+  const d = Math.abs(stadio - obiettivo);
+  const pts = [3, 1, -1][d] ?? -2;    
+  totale += pts;
+  record = Math.max(record, totale);
+  $("stop-punti").textContent = totale;
+  $("stop-esito").textContent = (pts > 0 ? "+" : "") + pts + (giro === 10 ? " · total " + totale + " · best " + record : "");
+  $("stop-esito").hidden = false;
+  finito = giro === 10;                    
+  pulsante.textContent = finito ? "Start" : "Next";
+}
+
+function tick() {
+  const passo = Math.floor((Date.now() - inizio) / Math.max(300, 1000 - (giro - 1) * 80));  // più veloce a ogni giro
+  if (passo === cambio) return;
+  cambio = passo;
+  if (passo >= 8) return ferma();    
+  mostra(1 + Math.floor(Math.random() * 5));
+}
+
+pulsante.addEventListener("click", function () {
+  if (!inCorso && finito) {      
+    finito = false; giro = 0; totale = 0;
+    nuovoGiro();
+  } else if (!inCorso && pulsante.textContent === "Start") {
+    inCorso = true;
+    inizio = Date.now();
+    cambio = -1;
+    pulsante.textContent = "Stop";
+    timer = setInterval(tick, 50);
+  } else if (inCorso) {
+    ferma();
+  } else {
+    nuovoGiro();
+  }
+});
+
+nuovoGiro();
