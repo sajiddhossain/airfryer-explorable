@@ -199,3 +199,9 @@ li {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+.final-image {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
