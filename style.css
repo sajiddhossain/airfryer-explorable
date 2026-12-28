@@ -205,3 +205,113 @@ li {
   max-width: 400px;
   margin: 0 auto;
 }
+
+/* Figura 1: la pentola e la friggitrice una accanto all'altra */
+.duo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.duo img {
+  width: 48%;
+  height: auto;
+}
+
+.duo figcaption {
+  width: 100%; /* la didascalia va sotto le due immagini, non di lato */
+}
+
+/* la pentola: il disegno e la patatina sopra, nella stessa posizione */
+.duo .pentola {
+  position: relative;
+  width: 48%;
+}
+
+.duo .pentola img {
+  width: 100%;
+}
+
+.patatina-pentola {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* Le versioni della patatina: si vede solo quella scelta */
+.patatina-pentola {
+  transition: opacity 0.8s; /* il cambio è morbido, non a scatto */
+}
+
+.nascosta {
+  opacity: 0;
+}
+
+/* il contenitore del pulsante occupa tutta la riga e centra il pulsante */
+.azioni {
+  flex-basis: 100%;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.friggi {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* le bolle salgono, svaniscono in cima e ricominciano dal fondo */
+.bolle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  animation: sali 2.4s ease-in infinite;
+  -webkit-mask-image: url(img/pentola-base.png);
+  mask-image: url(img/pentola-base.png);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.bolle-2 {
+  animation-delay: 1.2s; 
+}
+
+@keyframes sali {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+.friggitrice-box {
+  position: relative;
+  width: 48%;
+}
+
+.duo .friggitrice-box img {
+  width: 100%;
+}
+
+.patatine-cestello {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
