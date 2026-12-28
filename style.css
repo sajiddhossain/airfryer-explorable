@@ -325,3 +325,22 @@ li {
 .power.acceso {
   background: var(--accent);
 }
+
+/* lo slider cambia quante patatine ci sono */
+.cestello-box {
+  position: relative;
+}
+
+.cestello-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* pulsante friggi non cliccabile */
+.friggi:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
