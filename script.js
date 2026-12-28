@@ -34,25 +34,45 @@ function show(id) {
   document.getElementById(id).hidden = false;
 }
 
-// PARTE 3: il pulsante Friggi cambia la patatina nella pentola
+// PARTE 3: il pulsante Friggi e l'interruttore on/off
 const friggi = document.getElementById("friggi");
 const frittoLayers = document.querySelectorAll(".pentola .patatina-pentola");
-let step = 0; // 0 pallida, 1 dorata, 2 bruciata
 const cestelloLayers = document.querySelectorAll(".patatine-cestello");
+let step = 0; // 0 pallida, 1 dorata, 2 bruciata
 
 const fan = document.querySelector(".fan");
 const heaterOn = document.querySelector(".resistenza-accesa");
-heaterOn.style.display = "none"; // all'inizio la resistenza è spenta
+const power = document.getElementById("power");
+let acceso = false;
 
-friggi.addEventListener("click", function () {
-  step = (step + 1) % 3; // dopo la bruciata si ricomincia da capo
+// mostra lo stato attuale: patatine, ventola e resistenza
+function mostra() {
   frittoLayers.forEach(function (img, i) {
     img.style.opacity = (i === step) ? 1 : 0;
   });
   cestelloLayers.forEach(function (img, i) {
     img.style.opacity = (i === step) ? 1 : 0;
   });
-
   fan.style.animationDuration = ["1s", "0.6s", "0.35s"][step];
+  fan.style.animationPlayState = (step === 0) ? "paused" : "running";
   heaterOn.style.display = (step === 0) ? "none" : "block";
+}
+
+// il pulsante Friggi passa allo stato successivo
+function cucina() {
+  step = (step + 1) % 3; // dopo la bruciata si ricomincia da capo
+  mostra();
+}
+
+friggi.addEventListener("click", cucina);
+
+// acceso parte la cottura, spento torna tutto fermo
+power.addEventListener("click", function () {
+  acceso = !acceso;
+  power.textContent = acceso ? "On" : "Off";
+  power.classList.toggle("acceso", acceso);
+  step = acceso ? 1 : 0;
+  mostra();
 });
+
+mostra(); 

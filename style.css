@@ -315,3 +315,13 @@ li {
   pointer-events: none;
   transition: opacity 0.8s;
 }
+
+/* interruttore on/off della friggitrice */
+.power {
+  min-width: 90px;
+  background: #8a7a6a;
+}
+
+.power.acceso {
+  background: var(--accent);
+}
