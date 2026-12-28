@@ -175,3 +175,27 @@ li {
     transform: rotateY(360deg); /* si piega su se stessa */
   }
 }
+
+/* La resistenza a parte */
+.resistenza {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* La resistenza accesa */
+.resistenza-accesa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  animation: scalda 1.2s ease-in-out infinite alternate; 
+}
+
+@keyframes scalda {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
