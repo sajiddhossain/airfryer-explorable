@@ -405,3 +405,38 @@ li {
 .risposta.sbagliata { background: #f4c2c2; }
 .esito[hidden] { display: none; }
 #quiz-avanti[hidden] { display: none; }
+
+/* sezione Guess the fry temp */
+#indovina {
+  text-align: center;
+  background: white;
+  border-radius: 14px;
+  padding: 24px 20px;
+  max-width: 480px;
+  margin: 24px auto;
+}
+#indovina-temp-val, #indovina-min-val {
+  font-weight: bold;
+}
+#indovina-patatina {
+  height: 200px;
+  margin: 8px auto;
+}
+#indovina label {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.4em;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+#indovina input[type="range"] {
+  width: 80%;
+  margin: 8px 0;
+}
+#indovina-esito, #indovina-vero {
+  margin-top: 12px;
+  font-weight: bold;
+}
+#indovina-esito[hidden], #indovina-vero[hidden] {
+  display: none;
+}

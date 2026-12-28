@@ -130,3 +130,72 @@ quizAvanti.addEventListener("click", function () {
     quizAvanti.hidden = true;   // il pulsante sparisce
   }
 });
+
+// indovinello sulla base di temperatura e tempo
+const nomiStati = ["frozen", "pale", "crispy", "overdone", "charred"];
+const indovinaSlider = document.getElementById("indovina-slider");
+const indovinaPatatina = document.getElementById("indovina-patatina");
+const indovinaNome = document.getElementById("indovina-nome");
+const indovinaTempVal = document.getElementById("indovina-temp-val");
+const indovinaMinVal = document.getElementById("indovina-min-val");
+const indovinaDone = document.getElementById("indovina-controlla");
+const indovinaEsito = document.getElementById("indovina-esito");
+const indovinaVero = document.getElementById("indovina-vero");
+const indovinaPunti = document.getElementById("indovina-punti");
+
+let statoGiusto = 1;
+let giaRisposto = false;
+let punti = 0;
+let tentativi = 0;
+
+function statoVero(temp, min) {
+  const calore = (temp - 160) / 40;
+  const tempo = (min - 5) / 15;
+  const totale = (calore + tempo) / 2;
+  if (totale < 0.2) return 1;
+  if (totale < 0.4) return 2;
+  if (totale < 0.6) return 3;
+  if (totale < 0.8) return 4;
+  return 5;
+}
+
+// sistema di loop indovinello
+function nuovaCottura() {
+  const temp = 160 + Math.floor(Math.random() * 5) * 10;
+  const min = 5 + Math.floor(Math.random() * 4) * 5;  
+  indovinaTempVal.textContent = temp;
+  indovinaMinVal.textContent = min;
+  statoGiusto = statoVero(temp, min);
+  indovinaSlider.value = 1;
+  indovinaPatatina.src = "img/patatina-1.svg";
+  indovinaNome.textContent = nomiStati[0];
+  indovinaEsito.hidden = true;
+  indovinaVero.hidden = true;
+  indovinaDone.textContent = "Done";
+  giaRisposto = false;
+}
+
+indovinaSlider.addEventListener("input", function () {
+  const v = Number(indovinaSlider.value);
+  indovinaPatatina.src = "img/patatina-" + v + ".svg";
+  indovinaNome.textContent = nomiStati[v - 1];
+});
+
+indovinaDone.addEventListener("click", function () {
+  if (giaRisposto) {     
+    nuovaCottura();
+    return;
+  }
+  const scelto = Number(indovinaSlider.value);
+  tentativi++;
+  if (scelto === statoGiusto) punti++;
+  indovinaEsito.textContent = (scelto === statoGiusto) ? "Spot on, that’s the exact cook." : "Nah, not quite. slide again and try";
+  indovinaEsito.hidden = false;
+  indovinaVero.textContent = nomiStati[statoGiusto - 1];
+  indovinaVero.hidden = false;
+  indovinaPunti.textContent = punti + " / " + tentativi;
+  indovinaDone.textContent = "Next";
+  giaRisposto = true;
+});
+
+nuovaCottura();

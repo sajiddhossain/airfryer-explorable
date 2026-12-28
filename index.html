@@ -23,7 +23,7 @@ The crunchiness of food does not come from being immersed in oil, but from fast-
     <section id="part-1">
       <h2>The comparison </h2>
       <p>In traditional frying, hot oil (around 180°C) touches the whole surface of the food and heats it quickly. Still air heats far more slowly. Try putting your hand in a hot oven for one second and it won't burn, but we can’t guarantee for a pan of boiling oil!
-They might be at the same temperature, but the heat they transfer is different. The heat delivered by oil is much more than that of air, which is actually a good insulator [reason why we use it in stuff like puffer jackets]</p>
+They might be at the same temperature, but the heat they transfer is different. The heat delivered by oil is much more than that of air, which is actually a good insulator</p>
       <figure class="duo">
         <div class="pentola">
           <img class="drawing" src="img/pentola-base.png" alt="Hand drawing of a pot full of hot oil">
@@ -42,7 +42,7 @@ They might be at the same temperature, but the heat they transfer is different. 
         <div class="azioni">
           <button id="friggi" class="friggi">Fry!</button>
         </div>
-        <figcaption>[didascalia figura 1]</figcaption>
+        <figcaption>Traditional frying (left) vs. air fryer(right)</figcaption>
       </figure>
     </section>
 
@@ -61,7 +61,7 @@ For the same reason wind makes you feel like you are in a colder environment tha
           </svg>
         </div>
         <div class="azioni"><button id="soffia" class="friggi">Soffia l'aria</button></div>
-        <figcaption>[didascalia figura 2]</figcaption>
+        <figcaption>Hit the button to see how moving air carries heat through the fryer</figcaption>
       </figure>
     </section>
 
@@ -162,10 +162,10 @@ This translates macroscopically into an increase of the system’s heat.</p>
         <img class="cestello-layer strato" src="img/cestello-strato-11.png" alt="">
         <img class="cestello-layer strato" src="img/cestello-strato-12.png" alt="">
         <div class="control">
-          <label for="cestello-slider">[etichetta]</label>
+          <label for="cestello-slider">Fries level</label>
           <input type="range" id="cestello-slider" min="1" max="12" value="1">
         </div>
-        <figcaption>[didascalia cestello]</figcaption>
+        <figcaption>Drag the slider to fill the basket</figcaption>
       </figure>
     </section>
     <!-- ========== PARTE 6 ========== -->
@@ -186,6 +186,19 @@ This translates macroscopically into an increase of the system’s heat.</p>
     
     </figure>
     <!-- ========== FINE ========== -->
+    <section id="indovina">
+      <h2>Guess the fry temp</h2>
+      <p>There’s a secret fry vibe hiding in the slider. Slide around to find it.</p>
+      <p><span id="indovina-temp-val"></span> °C · <span id="indovina-min-val"></span> min</p>
+      <img id="indovina-patatina" class="fry" src="img/patatina-1.svg" alt="">
+      <label for="indovina-slider"><span id="indovina-nome">frozen</span></label>
+      <input type="range" id="indovina-slider" min="1" max="5" value="1">
+      <div class="azioni"><button id="indovina-controlla" class="friggi">Done</button></div>
+      <p id="indovina-esito" hidden></p>
+      <p id="indovina-vero" hidden></p>
+      <p id="indovina-punti"></p>
+    </section>
+
     <section id="quiz">
       <h2>Do you actually know your air fryer?</h2>
       <div class="quiz-box">
@@ -208,6 +221,13 @@ This translates macroscopically into an increase of the system’s heat.</p>
         <button class="risposta" data-giusta="true" data-esito="Big W, safe & tasty.">When they're golden, not dark brown</button>
         <button class="risposta" data-giusta="false" data-esito="Hard pass, too far.">When they're burnt and sus</button>
         <button class="risposta" data-giusta="false" data-esito="Bruh, not even cooked.">Right when they're still frozen</button>
+        <p class="esito" hidden></p>
+      </div>
+      <div class="domanda">
+        <p>Why do you soak and dry the potatoes first?</p>
+        <button class="risposta" data-giusta="true" data-esito="Yep.">Less starch clumping, faster drying</button>
+        <button class="risposta" data-giusta="false" data-esito="No.">To make them taste like soap</button>
+        <button class="risposta" data-giusta="false" data-esito="Nope.">So they shrink to zero</button>
         <p class="esito" hidden></p>
       </div>
       </div>
