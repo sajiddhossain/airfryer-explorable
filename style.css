@@ -344,3 +344,42 @@ li {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* flusso d'aria  attorno al cestello */
+.aria-box {
+  position: relative;
+  width: 60%;
+  margin: 0 auto;
+}
+.aria-box .drawing {
+  width: 100%;
+}
+.aria-quadro {
+  position: relative;
+}
+.flusso-aria {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.aria-box.soffia .flusso-aria {
+  opacity: 1;
+}
+.linea {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 60 50;
+  animation: scorre 1.2s linear infinite;
+}
+.linea-fuori {
+  animation-direction: reverse;
+}
+@keyframes scorre {
+  to { stroke-dashoffset: -110; }
+}

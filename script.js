@@ -93,3 +93,10 @@ function mostraStrati() {
 
 cestelloSlider.addEventListener("input", mostraStrati);
 mostraStrati(); 
+
+// il pulsante fa comparire le frecce dell'aria
+const soffia = document.getElementById("soffia");
+const ariaBox = document.querySelector(".aria-box");
+soffia.addEventListener("click", function () {
+  ariaBox.classList.toggle("soffia");
+});
